@@ -27,11 +27,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   });
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <main className="mx-auto w-full max-w-screen-2xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <header className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">Catalog</p>
-        <h1 className="mt-3 text-4xl font-black text-slate-950">Product Listing</h1>
-        <p className="mt-3 text-lg leading-8 text-slate-600">
+        <h1 className="mt-3 text-3xl font-black leading-tight text-slate-950 sm:text-4xl">Product Listing</h1>
+        <p className="mt-3 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
           Search, filter, and compare electronic products for work, entertainment, photography, fitness, and gaming.
         </p>
       </header>
@@ -44,7 +44,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <h2 className="text-xl font-black text-slate-950" id="results-heading">
           {filteredProducts.length} {filteredProducts.length === 1 ? "result" : "results"}
         </h2>
-        <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}

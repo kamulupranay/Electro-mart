@@ -26,16 +26,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <Link className="text-xl font-black tracking-tight text-slate-950" href="/">
+      <div className="mx-auto flex max-w-screen-2xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <Link className="text-xl font-black tracking-tight text-slate-950 sm:text-2xl" href="/">
           Electro Mart
         </Link>
-        <nav aria-label="Primary navigation" className="flex items-center gap-2 text-sm">
+        <nav aria-label="Primary navigation" className="grid grid-cols-2 gap-2 text-sm min-[480px]:grid-cols-5 lg:flex lg:items-center">
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
-                className={`rounded-md px-3 py-2 font-semibold transition ${
+                className={`flex min-h-10 items-center justify-center rounded-md px-3 py-2 text-center font-semibold transition lg:min-h-0 ${
                   active ? "bg-slate-950 text-white" : "text-slate-700 hover:bg-slate-100"
                 }`}
                 href={item.href}
@@ -46,14 +46,14 @@ export function Header() {
             );
           })}
           <Link
-            className={`rounded-md px-3 py-2 font-semibold transition ${
+            className={`flex min-h-10 items-center justify-center truncate rounded-md px-3 py-2 text-center font-semibold transition lg:min-h-0 lg:max-w-40 ${
               pathname === "/login" ? "bg-slate-950 text-white" : "text-slate-700 hover:bg-slate-100"
             }`}
             href={`/login?redirectTo=${encodeURIComponent(pathname)}`}
           >
             {accountLabel}
           </Link>
-          <Link className="inline-flex items-center gap-2 rounded-md bg-amber-400 px-3 py-2 font-bold text-slate-950 hover:bg-amber-300" href="/cart">
+          <Link className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-amber-400 px-3 py-2 font-bold text-slate-950 hover:bg-amber-300 min-[480px]:min-h-0" href="/cart">
             <CartIcon />
             <span>Cart ({totalItems})</span>
           </Link>

@@ -39,18 +39,18 @@ export function LoginClient({ redirectTo }: { redirectTo: string }) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <header>
+    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <header className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">Account</p>
-        <h1 className="mt-3 text-4xl font-black text-slate-950">Login and Guest User Handling</h1>
-        <p className="mt-3 text-lg leading-8 text-slate-600">
+        <h1 className="mt-3 text-3xl font-black leading-tight text-slate-950 sm:text-4xl">Login and Guest User Handling</h1>
+        <p className="mt-3 text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
           Use a lightweight local session for this demo or continue shopping as a guest.
         </p>
       </header>
 
-      <section className="mt-8 grid gap-6 md:grid-cols-2" aria-label="Login options">
-        <form className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm" onSubmit={handleSubmit}>
-          <h2 className="text-2xl font-black text-slate-950">Member session</h2>
+      <section className="mt-8 grid gap-5 md:grid-cols-2" aria-label="Login options">
+        <form className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6" onSubmit={handleSubmit}>
+          <h2 className="text-xl font-black text-slate-950 sm:text-2xl">Member session</h2>
           <label className="mt-5 block text-sm font-semibold text-slate-700">
             Display name
             <input
@@ -82,8 +82,8 @@ export function LoginClient({ redirectTo }: { redirectTo: string }) {
           </button>
         </form>
 
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-2xl font-black text-slate-950">Guest checkout</h2>
+        <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-xl font-black text-slate-950 sm:text-2xl">Guest checkout</h2>
           <p className="mt-3 leading-7 text-slate-600">
             Guest mode keeps cart behavior available without requiring credentials, which is useful for public browsing.
           </p>

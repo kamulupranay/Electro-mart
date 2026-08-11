@@ -18,11 +18,11 @@ export function ProductFilters() {
   }
 
   return (
-    <section aria-labelledby="filter-heading" className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <section aria-labelledby="filter-heading" className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <h2 className="text-base font-black text-slate-950" id="filter-heading">
         Find your electronic product
       </h2>
-      <div className="mt-4 grid gap-3 md:grid-cols-[1fr_220px]">
+      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_220px] lg:grid-cols-[1fr_260px]">
         <label className="text-sm font-semibold text-slate-700">
           Search products
           <input

@@ -17,11 +17,11 @@ export function CartClient() {
     .filter((item) => item.product);
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <main className="mx-auto w-full max-w-screen-2xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       <header>
         <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">Checkout</p>
-        <h1 className="mt-3 text-4xl font-black text-slate-950">Cart</h1>
-        <p className="mt-3 text-slate-600">
+        <h1 className="mt-3 text-3xl font-black leading-tight text-slate-950 sm:text-4xl">Cart</h1>
+        <p className="mt-3 max-w-3xl leading-7 text-slate-600">
           Checking out as {isSessionReady && userMode === "member" ? userName : "a guest"}. You can change this on the{" "}
           <Link className="font-bold text-emerald-700 hover:text-emerald-800" href="/login?redirectTo=/cart">
             login page
@@ -31,56 +31,56 @@ export function CartClient() {
       </header>
 
       {cartProducts.length === 0 ? (
-        <section className="mt-8 rounded-lg border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <h2 className="text-2xl font-black text-slate-950">Your cart is empty</h2>
+        <section className="mt-8 rounded-lg border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
+          <h2 className="text-xl font-black text-slate-950 sm:text-2xl">Your cart is empty</h2>
           <p className="mt-2 text-slate-600">Add electronic products and they will appear here.</p>
-          <Link className="mt-6 inline-flex rounded-md bg-emerald-600 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-700" href="/products">
+          <Link className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-emerald-600 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-700 sm:w-auto" href="/products">
             Browse products
           </Link>
         </section>
       ) : (
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
+        <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_400px]">
           <section aria-labelledby="cart-items-heading" className="space-y-4">
             <h2 className="sr-only" id="cart-items-heading">
               Cart items
             </h2>
             {cartProducts.map(({ product, quantity, slug }) =>
               product ? (
-                <article className="grid gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-[140px_1fr_auto]" key={slug}>
+                <article className="grid gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[140px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)_auto]" key={slug}>
                   <Image
                     alt={`${product.name} product image`}
-                    className="rounded-md object-cover"
+                    className="aspect-[4/3] w-full rounded-md object-cover md:h-[120px] md:w-[140px] lg:h-[130px] lg:w-[160px]"
                     height={120}
                     src={product.image}
                     width={140}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-lg font-black text-slate-950">{product.name}</h3>
                     <p className="mt-1 text-sm text-slate-600">{product.shortDescription}</p>
                     <button className="mt-3 text-sm font-bold text-red-700 hover:text-red-800" onClick={() => removeItem(slug)} type="button">
                       Remove
                     </button>
                   </div>
-                  <div className="flex items-center gap-4 sm:flex-col sm:items-end">
-                    <label className="text-sm font-semibold text-slate-700">
+                  <div className="grid gap-3 min-[420px]:grid-cols-[auto_1fr] min-[420px]:items-center md:col-start-2 lg:col-auto lg:flex lg:flex-col lg:items-end">
+                    <label className="text-sm font-semibold text-slate-700 lg:text-right">
                       Qty
                       <input
-                        className="ml-2 h-10 w-20 rounded-md border border-slate-300 px-3 text-slate-950 sm:ml-0 sm:mt-2"
+                        className="ml-2 h-10 w-20 rounded-md border border-slate-300 px-3 text-slate-950 lg:ml-0 lg:mt-2"
                         min="0"
                         onChange={(event) => updateQuantity(slug, Number(event.target.value))}
                         type="number"
                         value={quantity}
                       />
                     </label>
-                    <p className="text-lg font-black text-slate-950">{formatPrice(product.price * quantity)}</p>
+                    <p className="text-lg font-black text-slate-950 min-[420px]:text-right">{formatPrice(product.price * quantity)}</p>
                   </div>
                 </article>
               ) : null,
             )}
           </section>
 
-          <aside className="h-fit rounded-lg border border-slate-200 bg-white p-6 shadow-sm" aria-labelledby="summary-heading">
-            <h2 className="text-2xl font-black text-slate-950" id="summary-heading">
+          <aside className="h-fit rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6 xl:sticky xl:top-28" aria-labelledby="summary-heading">
+            <h2 className="text-xl font-black text-slate-950 sm:text-2xl" id="summary-heading">
               Order Summary
             </h2>
             <div className="mt-5 space-y-3 text-sm">
