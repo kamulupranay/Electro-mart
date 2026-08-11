@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Electro Mart
 
-## Getting Started
+Electro Mart is a mini product showcase website built with Next.js, TypeScript, and Tailwind CSS. The theme is an electronics store featuring smartphones, laptops, headphones, smartwatches, cameras, and gaming devices.
 
-First, run the development server:
+## Project Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Useful checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Features Implemented
 
-To learn more about Next.js, take a look at the following resources:
+- Home page with hero section and featured products
+- Product listing page with product grid, search, and category filtering
+- Dynamic electronics product detail pages with image, description, specifications, rating, and price
+- Cart page with add, remove, quantity update, subtotal, and persisted local cart state
+- Login page with simple member session and guest checkout handling
+- About/contact page
+- Static product data with typed TypeScript models
+- SEO metadata on core routes and dynamic product metadata
+- Semantic HTML structure with clear heading hierarchy
+- Responsive Tailwind CSS layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/` contains App Router pages and route-specific client components.
+- `components/` contains reusable UI and state components such as `Header`, `ProductCard`, `ProductFilters`, and `CartProvider`.
+- `lib/products.ts` centralizes typed electronics product data, category derivation, product lookup, and price formatting.
+- Cart and user mode state are managed with React context and `localStorage` because this demo does not include a backend.
+- Product detail pages are statically generated from local product data via `generateStaticParams`.
 
-## Deploy on Vercel
+## AI Tools Utilized
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- OpenAI Codex was used as the AI-assisted development partner for implementation, documentation, and verification.
+- Local Next.js `16.3.0` docs in `node_modules/next/dist/docs/` were consulted before coding because this version has breaking App Router conventions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Assumptions and Limitations
+
+- Product data is static and stored locally instead of coming from a live commerce API.
+- Login is a front-end demo session only; no authentication provider or protected backend exists.
+- Checkout is represented by cart summary UI and does not process payments.
+- Electronics product images are generated local PNG assets for a self-contained assignment submission.
